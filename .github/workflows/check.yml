@@ -1,0 +1,50 @@
+name: Check 湖月 availability
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # every 5 minutes (GitHub may delay runs)
+  workflow_dispatch:          # lets you run it manually from the Actions tab
+
+permissions:
+  contents: write             # needed to commit the log files back
+
+concurrency:
+  group: availability-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+
+      - name: Check each watched date
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          # Space-separated check-in dates; set repo variable WATCH_DATES to change
+          DATES: ${{ vars.WATCH_DATES || '2027-04-18' }}
+        run: |
+          for d in $DATES; do
+            python kogetsu_tracker.py --date "$d"
+          done
+
+      - name: Save logs and state
+        run: |
+          git config user.name "availability-bot"
+          git config user.email "availability-bot@users.noreply.github.com"
+          git add availability_log_*.csv last_state_*.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Update availability data"
+            git pull --rebase
+            git push
+          fi
