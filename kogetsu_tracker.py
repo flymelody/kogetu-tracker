@@ -7,7 +7,7 @@ Setup (once):
     playwright install chromium
 
 Run:
-    python kogetsu_tracker.py              # check once (default check-in 2027-04-18)
+    python kogetsu_tracker.py              # check once (default check-in 2027-04-22)
     python kogetsu_tracker.py --date 2027-05-03   # search a different check-in date
     python kogetsu_tracker.py --every 30   # check every 30 minutes until Ctrl+C
     python kogetsu_tracker.py --debug      # also save raw page text + JSON responses
@@ -31,7 +31,7 @@ from datetime import datetime
 from pathlib import Path
 
 # ---------------- settings ----------------
-DEFAULT_DATE = "2027-04-18"   # check-in date used when --date is not given
+DEFAULT_DATE = "2027-04-22"   # check-in date used when --date is not given
 URL_TEMPLATE = (
     "https://d-reserve.jp/calendar?hotelCode=0000001834&ci={ci}"
     "&lt001=0_1_2_3_4_6&lnum001=2_0_0_0_0_0&sortKeyOrder=0"
@@ -55,7 +55,7 @@ def parse_date(value: str) -> str:
     try:
         return datetime.strptime(re.sub(r"[-/]", "", value), "%Y%m%d").strftime("%Y%m%d")
     except ValueError:
-        sys.exit(f"Invalid date '{value}'. Use YYYY-MM-DD, e.g. 2027-04-18.")
+        sys.exit(f"Invalid date '{value}'. Use YYYY-MM-DD, e.g. 2027-04-22.")
 
 
 def fetch(url: str, debug: bool, ci: str):
