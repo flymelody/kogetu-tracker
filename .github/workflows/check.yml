@@ -2,7 +2,7 @@ name: Check 湖月 availability
 
 on:
   schedule:
-    - cron: "*/5 * * * *"   # every 5 minutes (GitHub may delay runs)
+    - cron: "*/20 * * * *"   # every 20 minutes (GitHub may delay runs)
   workflow_dispatch:          # lets you run it manually from the Actions tab
 
 permissions:
