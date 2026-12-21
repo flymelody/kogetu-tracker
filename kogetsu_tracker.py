@@ -34,7 +34,7 @@ from pathlib import Path
 DEFAULT_DATE = "2027-04-22"   # check-in date used when --date is not given
 URL_TEMPLATE = (
     "https://d-reserve.jp/calendar?hotelCode=0000001834&ci={ci}"
-    "&lt001=0_1_2_3_4_6&lnum001=2_0_0_0_0_0&sortKeyOrder=0"
+    "&lt001=0_1_2_3_4_6&lnum001=2_1_1_0_0_0&sortKeyOrder=0"
 )
 NTFY_TOPIC = ""            # e.g. "my-kogetsu-alerts-8431" (leave empty to skip)
 ALERT_ON = {"○", "△"}      # statuses that trigger an alert when newly reached
